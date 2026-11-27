@@ -16,7 +16,7 @@
           "id": "Qwen3.8-Flash-Next",
           "name": "Qwen3.8-Flash-Next",
           "reasoning": true,
-          "input": ["text"],
+          "input": ["text", "image"],
           "contextWindow": 262144,
           "maxTokens": 131072,
           "cost": {
@@ -30,7 +30,7 @@
             "minimal": null,
             "low": "low",
             "medium": "medium",
-            "high": "xhigh",
+            "high": null,
             "xhigh": "xhigh",
             "max": null
           },
@@ -68,7 +68,7 @@
           "maxTokens": 16384,
           "thinkingLevelMap": {
             "minimal": null,
-            "xhigh": "xhigh",
+            "xhigh": null,
             "max": "max"
           },
           "compat": {
