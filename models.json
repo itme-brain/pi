@@ -17,7 +17,7 @@
           "name": "Qwen3.8-Flash-Next",
           "reasoning": true,
           "input": ["text"],
-          "contextWindow": 200000,
+          "contextWindow": 262144,
           "maxTokens": 131072,
           "cost": {
             "input": 0,
@@ -48,11 +48,11 @@
           "name": "Inkling 2 Mini",
           "reasoning": true,
           "input": ["text", "image"],
-          "contextWindow": 200000,
+          "contextWindow": 1048576,
           "maxTokens": 16384,
           "thinkingLevelMap": {
             "off": "none",
-            "xhigh": "xhigh",
+            "xhigh": null,
             "max": "max"
           },
           "compat": {
