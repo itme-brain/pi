@@ -22,5 +22,10 @@
     "-builtin:llama.cpp"
   ],
   "defaultProvider": "radiance",
-  "defaultModel": "Qwen3.8-Flash-Next"
+  "defaultModel": "Inkling-2-Mini",
+  "modelThinkingLevels": {
+    "radiance/Qwen3.8-Flash-Next": "xhigh",
+    "radiance/Inkling-2-Mini": "high",
+    "radiance/DeepSeek-V4.1-Flash": "high"
+  }
 }
