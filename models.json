@@ -4,7 +4,7 @@
       "name": "ai.ramos.codes",
       "baseUrl": "https://ai.ramos.codes/v1",
       "api": "openai-completions",
-      "apiKey": "${LLAMA_API_KEY}",
+      "apiKey": "!cat /etc/inference/api-key",
       "compat": {
         "supportsDeveloperRole": false,
         "supportsStore": false,

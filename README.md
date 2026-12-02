@@ -18,8 +18,10 @@ local extension dependencies with upstream Node.js after login. To rerun it:
 systemctl --user restart pi-extension-dependencies.service
 ```
 
-Required env vars:
-- `LLAMA_API_KEY` — inference and web-search MCP key
+Pi reads the raw key from `/etc/inference/api-key` for inference and web
+search. Use owner `root:ai`, mode `0640`, and add the Pi user to group `ai`.
+`just rotate` updates desktop. Update the file manually on unmanaged clients
+after each rotation.
 
 ## Layout
 

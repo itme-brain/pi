@@ -3,7 +3,7 @@
     "web-search": {
       "url": "https://ai.ramos.codes/mcp/web-search",
       "headers": {
-        "Authorization": "Bearer ${LLAMA_API_KEY}"
+        "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
       }
     }
   }
