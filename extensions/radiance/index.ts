@@ -1,7 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const provider = "radiance";
-const fallbackModel = "Inkling-2-Mini";
+const fallbackModel = "Qwen4-35B-A3B";
 const explicitSelectionFlags = new Set([
   "--model",
   "--models",

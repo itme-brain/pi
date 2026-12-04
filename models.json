@@ -45,19 +45,28 @@
         //   }
         // },
         {
-          "id": "Inkling-2-Mini",
-          "name": "Inkling 2 Mini",
+          "id": "Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
           "reasoning": true,
           "input": ["text", "image"],
           "contextWindow": 1048576,
           "maxTokens": 16384,
           "thinkingLevelMap": {
-            "off": "none",
-            "xhigh": null,
-            "max": "max"
+            "off": "off",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
           },
           "compat": {
-            "thinkingFormat": "openai"
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": { "$var": "thinking.enabled" },
+              "reasoning_effort": { "$var": "thinking.effort", "omitWhenOff": true },
+              "preserve_thinking": true
+            }
           }
         },
         // Temporarily disabled.
