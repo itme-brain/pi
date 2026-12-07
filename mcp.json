@@ -4,7 +4,17 @@
       "url": "https://ai.ramos.codes/mcp/trawlr",
       "headers": {
         "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
-      }
+      },
+      "enabled": false
+    },
+    "brave": {
+      "url": "https://ai.ramos.codes/mcp/brave",
+      "headers": {
+        "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
+      },
+      "enabled": true,
+      "exposure": "direct",
+      "description": "Search the web with Brave LLM Context. Returns extracted passages from relevant sources."
     }
   }
 }
