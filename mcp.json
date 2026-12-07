@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "web-search": {
-      "url": "https://ai.ramos.codes/mcp/web-search",
+    "trawlr": {
+      "url": "https://ai.ramos.codes/mcp/trawlr",
       "headers": {
         "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
       }

@@ -28,7 +28,7 @@ after each rotation.
 ```
 extensions/   agent tools and safety guards
 skills/       tool guidance + compact knowledge cards
-mcp.json      web-search MCP server config
+mcp.json      trawlr MCP server config
 models.json   model-specific provider overrides
 settings.json pi settings
 ```
