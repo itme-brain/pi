@@ -1,12 +1,5 @@
 {
   "mcpServers": {
-    "trawlr": {
-      "url": "https://ai.ramos.codes/mcp/trawlr",
-      "headers": {
-        "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
-      },
-      "enabled": false
-    },
     "brave": {
       "url": "https://ai.ramos.codes/mcp/brave",
       "headers": {
@@ -15,6 +8,15 @@
       "enabled": true,
       "exposure": "direct",
       "description": "Search the web with Brave LLM Context. Returns extracted passages from relevant sources."
+    },
+    "firecrawl": {
+      "url": "https://ai.ramos.codes/mcp/firecrawl",
+      "headers": {
+        "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
+      },
+      "enabled": true,
+      "exposure": "direct",
+      "description": "Open a specific public URL as Markdown or list URLs on a public site."
     }
   }
 }
