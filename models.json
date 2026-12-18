@@ -3,8 +3,7 @@
     "radiance": {
       "name": "ai.ramos.codes",
       "baseUrl": "https://ai.ramos.codes/v1",
-      "api": "openai-completions",
-      "apiKey": "!cat /etc/inference/api-key"
+      "api": "openai-completions"
     }
   }
 }

@@ -18,17 +18,14 @@ local extension dependencies with upstream Node.js after login. To rerun it:
 systemctl --user restart pi-extension-dependencies.service
 ```
 
-Pi reads the raw key from `/etc/inference/api-key` for inference and web
-search. Use owner `root:ai`, mode `0640`, and add the Pi user to group `ai`.
-`just rotate` updates desktop. Update the file manually on unmanaged clients
-after each rotation.
+Use `/login radiance` to sign in through Authentik.
 
 ## Layout
 
 ```
 extensions/   agent tools and safety guards
 skills/       tool guidance + compact knowledge cards
-mcp.json      trawlr MCP server config
+mcp.json      Forgejo, Brave and Firecrawl via the Radiance provider
 models.json   model-specific provider overrides
 settings.json pi settings
 ```
@@ -43,3 +40,32 @@ settings.json pi settings
 | `extra-tools` | Bounded file glob with broad-search steering |
 | `symbols` | Tree-sitter codebase navigation; `/explore` activates the full toolset |
 | `instruct` | Applies the local instruct-mode sampling profile when thinking is off |
+
+## Radiance sign-in
+
+The existing `radiance` extension supports Pi's interactive `/login radiance`
+and `/logout`. Pi stores OAuth credentials in the user profile's `auth.json`.
+Keep this file private. Forgejo, Brave and Firecrawl use `auth.provider` to read the
+same credential on each request. The gateway restricts Forgejo to read access.
+
+The deployed public Authentik client uses ID and
+application slug `ramos-pi`, authorization code flow, S256 PKCE, and the exact
+redirect URI `http://127.0.0.1:18481/callback`. Allow the `openid`, `profile`
+and `offline_access` scopes. The browser must reach Pi's loopback listener.
+No OAuth client secret is needed.
+
+The gateway must validate the intended issuer, audience, expiry and route
+permissions before accepting access tokens on model discovery, inference,
+Forgejo, Brave and Firecrawl. Keep upstream credentials internal. A browser login by
+itself does not enable API access. Do not forward this token to other
+services unless they are intended recipients.
+
+Start interactive Pi, use `/login radiance`, then
+`/model`. Reconnect MCP servers if their initial connection failed before
+login. Use Pi's interactive login, since the standalone auth CLI may not
+load extension providers. Local logout does not revoke a remote grant.
+Use `/mcp` inside Pi to check OAuth-backed connections. Standalone
+`pi mcp list` in Pi 1.10.0 does not load the extension OAuth hook.
+
+Run `npm ci && npm test` in `extensions/radiance` with Node 24 and Pi 1.10.0.
+Tests use dummy tokens and mock endpoints. No live account is required.

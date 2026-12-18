@@ -1,7 +1,17 @@
 import { join } from "node:path";
-import { getAgentDir, ModelRuntime, type ExtensionAPI, type ProviderModelConfig } from "@earendil-works/pi-coding-agent";
+import { getAgentDir, ModelRuntime, type ExtensionAPI, type ProviderConfig, type ProviderModelConfig } from "@earendil-works/pi-coding-agent";
 
 const provider = "radiance";
+// Keep the existing API-key path dependency-free until login is requested.
+const trustedBase = "https://ai.ramos.codes/v1";
+const oauth: NonNullable<ProviderConfig["oauth"]> = {
+  name: "Radiance (Authentik)",
+  login: async callbacks => (await import("./oauth.js")).login(callbacks),
+  refreshToken: async (credentials, signal) =>
+    (await import("./oauth.js")).refreshToken(credentials, signal),
+  getApiKey: credentials => credentials.access,
+};
+
 const explicitSelectionFlags = new Set([
   "--model", "--models", "--provider", "--continue", "-c", "--resume", "-r",
   "--session", "--session-id", "--fork",
@@ -112,6 +122,8 @@ export default async function (pi: ExtensionAPI) {
         refreshOnCreate: false,
       });
       baseUrl = runtime.getProvider(provider)?.baseUrl;
+      // The early catalog lookup also needs Pi's refresh hook for expired sessions.
+      if (baseUrl === trustedBase) runtime.registerProvider(provider, { oauth });
       const auth = await runtime.getAuth(provider);
       catalog = await fetchCatalog(baseUrl, auth?.auth.apiKey);
     } catch {
@@ -121,11 +133,15 @@ export default async function (pi: ExtensionAPI) {
 
   pi.registerProvider(provider, {
     api: "openai-completions",
+    oauth: baseUrl === trustedBase ? oauth : undefined,
     models: catalog.map(({ model }) => model),
     async refreshModels(context) {
       if (offline || !context.allowNetwork) return catalog.map(({ model }) => model);
 
-      const key = context.credential?.type === "api_key" ? context.credential.key : undefined;
+      const { credential } = context;
+      const key = credential?.type === "api_key" ? credential.key
+        : credential?.type === "oauth" && baseUrl === trustedBase ? credential.access
+        : undefined;
       let models: CatalogModel[];
       try {
         models = await fetchCatalog(baseUrl, key, context.signal);

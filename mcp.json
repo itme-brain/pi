@@ -1,19 +1,23 @@
 {
   "mcpServers": {
+    "forgejo": {
+      "url": "https://git.ramos.codes/mcp",
+      "auth": { "provider": "radiance" },
+      "enabled": true,
+      "exposure": "hidden",
+      "toolExposure": { "get_*": "codemode", "list_*": "codemode", "search_*": "codemode" },
+      "description": "Read Forgejo repositories, files, issues and pull requests."
+    },
     "brave": {
       "url": "https://ai.ramos.codes/mcp/brave",
-      "headers": {
-        "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
-      },
+      "auth": { "provider": "radiance" },
       "enabled": true,
       "exposure": "direct",
       "description": "Search the web with Brave LLM Context. Returns extracted passages from relevant sources."
     },
     "firecrawl": {
       "url": "https://ai.ramos.codes/mcp/firecrawl",
-      "headers": {
-        "Authorization": "!sed 's/^/Bearer /' /etc/inference/api-key"
-      },
+      "auth": { "provider": "radiance" },
       "enabled": true,
       "exposure": "direct",
       "description": "Open a specific public URL as Markdown or list URLs on a public site."
